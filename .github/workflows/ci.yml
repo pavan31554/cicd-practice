@@ -23,7 +23,7 @@ jobs:
       - name: Run tests
         run: pytest
 
-        - name: Build Docker image
+      - name: Build Docker image
         run: docker build -t myapp:${{ github.run_number }} .
 
       - name: Run the container
