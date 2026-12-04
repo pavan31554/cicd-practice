@@ -21,9 +21,10 @@ jobs:
         run: flake8 . --max-line-length=100
 
       - name: Run tests
-      - name: Build Docker image
+        run: pytest
+
+        - name: Build Docker image
         run: docker build -t myapp:${{ github.run_number }} .
 
       - name: Run the container
         run: docker run --rm myapp:${{ github.run_number }}
-        run: pytest
